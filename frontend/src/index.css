@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAF5FF;
+    color: #1F2937;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  /* shadcn/ui CSS variables — violet theme */
+  :root {
+    --background: 270 100% 99.4%;
+    --foreground: 222 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47.4% 11.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47.4% 11.2%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 270 60% 96%;
+    --secondary-foreground: 222 47.4% 11.2%;
+    --muted: 270 60% 94%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 270 60% 96%;
+    --accent-foreground: 262 83% 58%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 262 40% 90%;
+    --input: 262 40% 90%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(262 40% 90%);
+  }
+  body {
+    background-color: hsl(270 100% 99.4%);
+    color: hsl(222 47.4% 11.2%);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #C4B5FD #F5F3FF;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #F5F3FF;
+    border-radius: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #C4B5FD;
+    border-radius: 4px;
+  }
+
+  /* Glass morphism helper */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Progress bar override — gradient fill */
+[role="progressbar"] > div {
+  background: linear-gradient(90deg, #7C3AED, #A78BFA) !important;
+}
+
+/* Smooth page transitions for cards entering */
+.animate-slide-up {
+  animation-fill-mode: both;
+}
+
+/* react-pdf Page min-width is dynamically controlled via JS:
+   - minWidth: 0 when zoom ≤ fit-width (prevent overflow)
+   - minWidth: min-content when zoom > fit-width (enable horizontal scrollbar) */
